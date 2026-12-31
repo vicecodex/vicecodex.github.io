@@ -15,7 +15,10 @@ jobs:
         with: { repository: Nicknrss/vice-codex, ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
+      - name: Leitor de saves do navegador
+        run: npm run reader
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
